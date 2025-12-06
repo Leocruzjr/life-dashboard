@@ -1,0 +1,121 @@
+import { useEffect, useState } from 'react'
+
+// I keep all client-side dashboard data in one place for now.
+// Later, when I add a real backend/database, I can swap this hook out.
+const STORAGE_KEY = 'lifeDashboardState_v1'
+
+const defaultState = {
+  user: {
+    name: 'LEO',
+    age: 24,
+    lifespan: 85,
+  },
+  // these are example "today" missions – user will be able to toggle them
+  missions: [
+    { id: 1, title: 'Finish one focused study block', done: false },
+    { id: 2, title: 'Ship one improvement to Life Dashboard', done: false },
+    { id: 3, title: 'Move body for 30 minutes', done: true },
+  ],
+  notes:
+    '// jot down quick thoughts, ideas, reminders here...\n// this text is saved in localStorage.',
+  logEntries: [
+    {
+      id: 1,
+      date: '2025-12-05',
+      entry: 'Bootstrapped UI for Life Dashboard.',
+    },
+    {
+      id: 2,
+      date: '2025-12-06',
+      entry: 'Started wiring in real state + localStorage.',
+    },
+  ],
+}
+
+// tiny helper so I always generate increasing ids in the client
+function getNextId(items) {
+  if (!items || items.length === 0) return 1
+  const max = items.reduce((acc, item) => (item.id > acc ? item.id : acc), 0)
+  return max + 1
+}
+
+export function useDashboardData() {
+  const [state, setState] = useState(defaultState)
+
+  // on first mount, I try to hydrate from localStorage
+  useEffect(() => {
+    try {
+      const raw = window.localStorage.getItem(STORAGE_KEY)
+      if (!raw) return
+      const parsed = JSON.parse(raw)
+
+      // I merge with default state so new fields don't break older saves
+      setState((prev) => ({
+        ...prev,
+        ...parsed,
+      }))
+    } catch (err) {
+      console.error('Failed to read dashboard state from localStorage:', err)
+    }
+  }, [])
+
+  // whenever state changes, I push it back to localStorage
+  useEffect(() => {
+    try {
+      const raw = JSON.stringify(state)
+      window.localStorage.setItem(STORAGE_KEY, raw)
+    } catch (err) {
+      console.error('Failed to write dashboard state to localStorage:', err)
+    }
+  }, [state])
+
+  // === actions ============================================================
+
+  const toggleMission = (id) => {
+    setState((prev) => ({
+      ...prev,
+      missions: prev.missions.map((m) =>
+        m.id === id ? { ...m, done: !m.done } : m
+      ),
+    }))
+  }
+
+  const setNotes = (text) => {
+    setState((prev) => ({
+      ...prev,
+      notes: text,
+    }))
+  }
+
+  const addLogEntry = (entryText) => {
+    const trimmed = entryText.trim()
+    if (!trimmed) return
+
+    const today = new Date()
+    const dateStr = today.toISOString().slice(0, 10) // YYYY-MM-DD
+
+    setState((prev) => ({
+      ...prev,
+      logEntries: [
+        {
+          id: getNextId(prev.logEntries),
+          date: dateStr,
+          entry: trimmed,
+        },
+        // newest entries at the top
+        ...prev.logEntries,
+      ],
+    }))
+  }
+
+  return {
+    user: state.user,
+    missions: state.missions,
+    notes: state.notes,
+    logEntries: state.logEntries,
+    // actions
+    toggleMission,
+    setNotes,
+    addLogEntry,
+  }
+}

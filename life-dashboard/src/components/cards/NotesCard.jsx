@@ -1,9 +1,13 @@
+// src/components/cards/NotesCard.jsx
 import React from 'react'
 
-// This will eventually become an editable notes area.
-// Right now it's just a visual placeholder so I can see
-// how it fits in the overall layout.
-function NotesCard() {
+// Editable notes area.
+// For now it's just a big textarea that syncs to localStorage via the parent hook.
+function NotesCard({ notes, onChangeNotes }) {
+  const handleChange = (event) => {
+    onChangeNotes?.(event.target.value)
+  }
+
   return (
     <section className="card notes-card">
       <div className="card-header">
@@ -12,9 +16,12 @@ function NotesCard() {
       </div>
 
       <div className="notes-body">
-        <p className="notes-placeholder">
-          // jot down quick thoughts, ideas, reminders here...
-        </p>
+        <textarea
+          className="notes-textarea"
+          value={notes}
+          onChange={handleChange}
+          spellCheck={false}
+        />
       </div>
     </section>
   )

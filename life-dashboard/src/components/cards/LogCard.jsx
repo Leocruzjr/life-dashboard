@@ -1,14 +1,19 @@
-import React from 'react'
+// src/components/cards/LogCard.jsx
+import React, { useState } from 'react'
 
-const MOCK_LOG = [
-  { id: 1, date: '2025-12-05', entry: 'Completed 2 OAT practice sets.' },
-  { id: 2, date: '2025-12-04', entry: 'Cleaned apartment + cooked at home.' },
-  { id: 3, date: '2025-12-03', entry: 'Shipped layout for Life Dashboard v1.' },
-]
+// Mission log shows recent entries and lets me append a new one for today.
+function LogCard({ logEntries, onAddLogEntry }) {
+  const [draft, setDraft] = useState('')
 
-// Simple read-only mission log for now.
-// Later I'll add a form at the bottom to add new entries.
-function LogCard() {
+  const handleSubmit = (event) => {
+    event.preventDefault()
+
+    if (!draft.trim()) return
+
+    onAddLogEntry?.(draft)
+    setDraft('')
+  }
+
   return (
     <section className="card log-card">
       <div className="card-header">
@@ -16,13 +21,33 @@ function LogCard() {
         <span className="card-meta">RECENT ENTRIES</span>
       </div>
 
+      <form className="log-form" onSubmit={handleSubmit}>
+        <input
+          className="log-input"
+          type="text"
+          placeholder="What did you move forward today?"
+          value={draft}
+          onChange={(e) => setDraft(e.target.value)}
+        />
+        <button className="log-button" type="submit">
+          LOG
+        </button>
+      </form>
+
       <ul className="log-list">
-        {MOCK_LOG.map((log) => (
+        {logEntries.map((log) => (
           <li key={log.id} className="log-row">
             <span className="log-date">{log.date}</span>
             <span className="log-entry">{log.entry}</span>
           </li>
         ))}
+        {logEntries.length === 0 && (
+          <li className="log-row">
+            <span className="log-entry">
+              No entries yet. First log will show up here.
+            </span>
+          </li>
+        )}
       </ul>
     </section>
   )

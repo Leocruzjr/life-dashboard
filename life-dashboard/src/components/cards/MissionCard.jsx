@@ -1,14 +1,15 @@
+// src/components/cards/MissionCard.jsx
 import React from 'react'
 
-// For now I'm hardcoding example "missions".
-// Later I'll wire this up to real tasks stored in the database.
-const MOCK_MISSIONS = [
-  { id: 1, title: 'Finish OAT practice block', done: false },
-  { id: 2, title: 'Ship feature to Life Dashboard', done: false },
-  { id: 3, title: '30-minute walk outside', done: true },
-]
+// Card for today's missions.
+// Missions come from props so I can hook them up to localStorage / backend.
+function MissionCard({ missions, onToggleMission }) {
+  // simple click handler that flips the "done" flag for a mission
+  const handleMissionClick = (id) => {
+    // I let the parent (App + hook) actually update the state
+    onToggleMission?.(id)
+  }
 
-function MissionCard() {
   return (
     <section className="card mission-card">
       <div className="card-header">
@@ -17,10 +18,11 @@ function MissionCard() {
       </div>
 
       <ul className="mission-list">
-        {MOCK_MISSIONS.map((mission) => (
+        {missions.map((mission) => (
           <li
             key={mission.id}
             className={`mission-row ${mission.done ? 'mission-done' : ''}`}
+            onClick={() => handleMissionClick(mission.id)}
           >
             <span className="mission-checkbox">
               {mission.done ? '✔' : '▢'}
@@ -28,6 +30,13 @@ function MissionCard() {
             <span className="mission-title">{mission.title}</span>
           </li>
         ))}
+        {missions.length === 0 && (
+          <li className="mission-row mission-empty">
+            <span className="mission-title">
+              No missions defined for today. Add some in a future version. 🚀
+            </span>
+          </li>
+        )}
       </ul>
     </section>
   )
