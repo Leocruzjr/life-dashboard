@@ -1,6 +1,8 @@
 // src/components/cards/GoalsCard.jsx
 import React, { useState } from 'react'
 
+// Small reusable section for short-term and long-term goals.
+// I keep this dumb and controlled so the parent decides how to store state.
 function GoalsSection({
   title,
   items,
@@ -91,11 +93,11 @@ function GoalsCard({
     <section className="card goals-card">
       <div className="card-header">
         <span className="card-label">GOALS</span>
-        <span className="card-meta">VECTOR ALIGNMENT</span>
+        <span className="card-meta">VECTOR ALIGNMENT STATUS</span>
       </div>
 
       <GoalsSection
-        title="SHORT-TERM"
+        title="SHORT-TERM (DAYS / WEEKS)"
         items={shortTermGoals}
         onUpdateProgress={onUpdateShortTermGoalProgress}
         onAddGoal={onAddShortTermGoal}
@@ -103,7 +105,7 @@ function GoalsCard({
       />
 
       <GoalsSection
-        title="LONG-TERM"
+        title="LONG-TERM (MONTHS / YEARS)"
         items={longTermGoals}
         onUpdateProgress={onUpdateLongTermGoalProgress}
         onAddGoal={onAddLongTermGoal}

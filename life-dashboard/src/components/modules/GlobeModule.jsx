@@ -1,19 +1,15 @@
 // src/components/modules/GlobeModule.jsx
 import React, { useState } from 'react'
+import ThreeGlobe from './ThreeGlobe.jsx'
 
-// This version of the globe uses pure CSS.
-// I'm taking a flat world map, masking it inside a circle, and
-// sliding the background horizontally to fake a spinning planet.
-//
-// This avoids all Three.js / react-three-fiber issues and should
-// work fine with React 19.
-
+// Globe module card:
+// - shows a 3D spinning Earth
+// - uses browser geolocation to "lock" subject coordinates
 function GlobeModule() {
   const [location, setLocation] = useState(null)
   const [locStatus, setLocStatus] = useState('idle') // idle | requesting | success | error | unsupported
 
   const handleLocateClick = () => {
-    // only ask if the browser supports geolocation
     if (!('geolocation' in navigator)) {
       setLocStatus('unsupported')
       return
@@ -36,7 +32,6 @@ function GlobeModule() {
     )
   }
 
-  // status line under the globe
   let statusText = 'Monitoring subject orbit within global system...'
 
   if (locStatus === 'requesting') {
@@ -62,12 +57,7 @@ function GlobeModule() {
 
       <div className="globe-wrapper">
         <div className="globe-outer-ring">
-          <div className="globe-2d">
-            {/* this div is the animated earth texture */}
-            <div className="globe-2d-image" />
-            {/* this adds the glowing outline + grid lines */}
-            <div className="globe-2d-overlay" />
-          </div>
+          <ThreeGlobe />
         </div>
       </div>
 

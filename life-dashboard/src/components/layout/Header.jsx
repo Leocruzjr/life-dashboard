@@ -1,18 +1,25 @@
+// src/components/layout/Header.jsx
 import React, { useEffect, useState } from 'react'
-// I'm keeping it simple for now: title, subject line, and a live-updating clock.
-function Header({ userName }) {
-  const [now, setNow] = useState(new Date())
 
-  // update the time every second so it feels like a live "system status" bar
+// Top header bar for the dashboard.
+// I show the app title, subject name, and a small "SYSTEM ONLINE" status
+// with a live-updating clock to make it feel like a real control panel.
+function Header({ userName }) {
+  // I keep the current time in state so I can re-render every second.
+  const [now, setNow] = useState(() => new Date())
+
   useEffect(() => {
-    const intervalId = setInterval(() => {
+    const timerId = setInterval(() => {
       setNow(new Date())
     }, 1000)
 
-    return () => clearInterval(intervalId)
+    // clean up when the component unmounts
+    return () => clearInterval(timerId)
   }, [])
 
-  const formattedTime = now.toLocaleTimeString([], {
+  // formatting the time in a "system clock" 24h style
+  const timeString = now.toLocaleTimeString('en-US', {
+    hour12: false,
     hour: '2-digit',
     minute: '2-digit',
     second: '2-digit',
@@ -23,13 +30,18 @@ function Header({ userName }) {
       <div className="app-header-left">
         <h1 className="app-title">WELCOME TO YOUR LIFE DASHBOARD</h1>
         <p className="app-subtitle">
-          SUBJECT ONLINE: <span className="accent-text">{userName}</span>
+          SUBJECT: <span className="accent-text">{userName}</span> &nbsp;//&nbsp;
+          STATUS: <span className="accent-text">ONLINE</span>
         </p>
       </div>
 
       <div className="app-header-right">
-        <span className="system-label">SYSTEM TIME</span>
-        <span className="system-time">{formattedTime}</span>
+        <div className="status-pill">
+          <span className="status-dot" />
+          <span className="status-text">SYSTEM STABLE</span>
+        </div>
+        <span className="system-label">LOCAL TIME</span>
+        <span className="system-time">{timeString}</span>
       </div>
     </header>
   )

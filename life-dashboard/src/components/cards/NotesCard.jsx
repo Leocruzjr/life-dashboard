@@ -12,7 +12,7 @@ function NotesCard({ notes, onChangeNotes }) {
     <section className="card notes-card">
       <div className="card-header">
         <span className="card-label">NOTES</span>
-        <span className="card-meta">BRAIN DUMP</span>
+        <span className="card-meta">FREEFORM MEMORY</span>
       </div>
 
       <div className="notes-body">
@@ -21,6 +21,7 @@ function NotesCard({ notes, onChangeNotes }) {
           value={notes}
           onChange={handleChange}
           spellCheck={false}
+          placeholder="// jot down quick thoughts, ideas, or reminders..."
         />
       </div>
     </section>

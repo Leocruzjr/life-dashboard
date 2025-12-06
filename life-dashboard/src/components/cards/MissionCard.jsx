@@ -4,9 +4,8 @@ import React from 'react'
 // Card for today's missions.
 // Missions come from props so I can hook them up to localStorage / backend.
 function MissionCard({ missions, onToggleMission }) {
-  // simple click handler that flips the "done" flag for a mission
+  // click handler that flips the "done" flag for a mission
   const handleMissionClick = (id) => {
-    // I let the parent (App + hook) actually update the state
     onToggleMission?.(id)
   }
 
@@ -14,7 +13,7 @@ function MissionCard({ missions, onToggleMission }) {
     <section className="card mission-card">
       <div className="card-header">
         <span className="card-label">CURRENT MISSION</span>
-        <span className="card-meta">TODAY&apos;S PRIORITIES</span>
+        <span className="card-meta">TODAY&apos;S PRIMARY OBJECTIVES</span>
       </div>
 
       <ul className="mission-list">

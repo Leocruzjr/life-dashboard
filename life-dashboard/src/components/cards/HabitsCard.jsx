@@ -51,12 +51,12 @@ function HabitsCard({
     <section className="card habits-card">
       <div className="card-header">
         <span className="card-label">YOUR HABITS</span>
-        <span className="card-meta">MONITORING</span>
+        <span className="card-meta">BEHAVIORAL TELEMETRY</span>
       </div>
 
       {/* GOOD HABITS */}
       <div className="habits-section">
-        <h3 className="section-title good">GOOD HABITS</h3>
+        <h3 className="section-title good">REINFORCE</h3>
         <ul className="habits-list">
           {goodHabits.map((habit) => (
             <li key={habit.id} className="habit-row">
@@ -110,7 +110,7 @@ function HabitsCard({
 
       {/* BAD HABITS */}
       <div className="habits-section">
-        <h3 className="section-title bad">BAD HABITS</h3>
+        <h3 className="section-title bad">REDUCE</h3>
         <ul className="habits-list">
           {badHabits.map((habit) => (
             <li key={habit.id} className="habit-row">

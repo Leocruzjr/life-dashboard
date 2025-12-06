@@ -18,7 +18,7 @@ function LogCard({ logEntries, onAddLogEntry }) {
     <section className="card log-card">
       <div className="card-header">
         <span className="card-label">MISSION LOG</span>
-        <span className="card-meta">RECENT ENTRIES</span>
+        <span className="card-meta">DAILY OUTPUT TRACE</span>
       </div>
 
       <form className="log-form" onSubmit={handleSubmit}>

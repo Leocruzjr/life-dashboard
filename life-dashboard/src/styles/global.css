@@ -1,6 +1,6 @@
 /* src/styles/global.css */
 
-/* importing retro-looking fonts from Google Fonts */
+/* Retro fonts */
 @import url('https://fonts.googleapis.com/css2?family=VT323&family=Space+Grotesk:wght@400;500;700&display=swap');
 
 :root {
@@ -17,7 +17,7 @@
   --card-padding: 1.25rem;
 }
 
-/* basic reset */
+/* Reset-ish */
 *,
 *::before,
 *::after {
@@ -37,13 +37,13 @@ body {
     'Segoe UI', sans-serif;
   background-color: var(--bg-main);
   color: var(--text-primary);
-  /* fake "CRT noise" using a dot grid */
+  /* CRT-style background noise */
   background-image: radial-gradient(circle at 0 0, #0c1a14 0, transparent 50%),
     radial-gradient(circle at 100% 100%, #041007 0, transparent 55%);
   background-size: cover;
 }
 
-/* root wrapper for the app */
+/* Root layout */
 .app-root {
   min-height: 100vh;
   padding: 1.5rem;
@@ -52,7 +52,8 @@ body {
   gap: 1.5rem;
 }
 
-/* header styles */
+/* ========== HEADER / TOP BAR ========== */
+
 .app-header {
   display: flex;
   justify-content: space-between;
@@ -92,7 +93,7 @@ body {
   display: flex;
   flex-direction: column;
   align-items: flex-end;
-  gap: 0.15rem;
+  gap: 0.3rem;
 }
 
 .system-label {
@@ -108,28 +109,88 @@ body {
   color: var(--accent-primary);
 }
 
-/* main grid layout */
+/* Status pill with pulsing dot */
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid rgba(54, 255, 107, 0.6);
+  background-color: rgba(2, 8, 5, 0.9);
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background-color: var(--accent-primary);
+  box-shadow: 0 0 10px rgba(54, 255, 107, 0.9);
+  animation: pulse-dot 1.5s ease-in-out infinite;
+}
+
+.status-text {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+}
+
+@keyframes pulse-dot {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.2);
+    opacity: 0.6;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* ========== MAIN GRID LAYOUT ========== */
+
 .dashboard-grid {
   display: grid;
   grid-template-columns: 1fr;
   gap: 1.25rem;
 }
 
-/* each column stacks cards vertically */
 .dashboard-column {
   display: flex;
   flex-direction: column;
   gap: 1.25rem;
 }
 
-/* desktop: 3 columns */
+/* Desktop: three columns */
 @media (min-width: 900px) {
   .dashboard-grid {
     grid-template-columns: 1.1fr 1fr 1.1fr;
   }
 }
 
-/* generic card styling */
+/* Mobile fine-tune */
+@media (max-width: 600px) {
+  .app-root {
+    padding: 1rem;
+  }
+
+  .app-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+
+  .app-header-right {
+    align-items: flex-start;
+  }
+}
+
+/* ========== GENERIC CARD STYLES ========== */
+
 .card {
   border-radius: var(--card-radius);
   padding: var(--card-padding);
@@ -140,9 +201,22 @@ body {
     0 0 18px rgba(54, 255, 107, 0.25);
   position: relative;
   overflow: hidden;
+  transition:
+    transform 0.16s ease-out,
+    box-shadow 0.16s ease-out,
+    border-color 0.16s ease-out;
 }
 
-/* subtle scanline effect inside cards */
+/* card hover lift */
+.card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(54, 255, 107, 0.8);
+  box-shadow:
+    0 0 18px rgba(0, 0, 0, 0.9),
+    0 0 26px rgba(54, 255, 107, 0.4);
+}
+
+/* subtle scanline overlay inside cards */
 .card::before {
   content: '';
   position: absolute;
@@ -158,7 +232,6 @@ body {
   pointer-events: none;
 }
 
-/* header inside cards */
 .card-header {
   display: flex;
   justify-content: space-between;
@@ -182,7 +255,15 @@ body {
   color: var(--text-muted);
 }
 
-/* PROFILE CARD */
+/* Shared footer text under modules like globe */
+.card-footer-text {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-top: 0.75rem;
+}
+
+/* ========== PROFILE CARD ========== */
+
 .profile-main {
   display: flex;
   gap: 1rem;
@@ -192,7 +273,6 @@ body {
   z-index: 1;
 }
 
-/* placeholder avatar */
 .profile-avatar {
   width: 72px;
   height: 72px;
@@ -235,7 +315,7 @@ body {
   font-size: 0.85rem;
 }
 
-/* life years bar */
+/* Life years bar */
 .life-years {
   position: relative;
   z-index: 1;
@@ -246,6 +326,7 @@ body {
   justify-content: space-between;
   align-items: center;
   margin-bottom: 0.4rem;
+  font-size: 0.78rem;
 }
 
 .life-years-bar {
@@ -265,7 +346,8 @@ body {
   background-color: var(--accent-primary);
 }
 
-/* HABITS */
+/* ========== HABITS CARD ========== */
+
 .habits-section {
   margin-top: 0.75rem;
 }
@@ -296,10 +378,20 @@ body {
 
 .habit-row {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 3fr auto;
+  grid-template-columns: minmax(0, 1.2fr) 3fr auto;
   align-items: center;
   gap: 0.35rem;
   font-size: 0.78rem;
+  padding: 0.18rem 0.25rem;
+  border-radius: 6px;
+  transition:
+    background-color 0.12s ease-out,
+    transform 0.08s ease-out;
+}
+
+.habit-row:hover {
+  background-color: rgba(6, 28, 15, 0.9);
+  transform: translateY(-1px);
 }
 
 .habit-name {
@@ -331,33 +423,13 @@ body {
   color: var(--text-muted);
 }
 
-/* small inline number input used in habits/goals */
-.inline-number-input {
-  width: 44px;
-  background-color: rgba(3, 12, 7, 0.9);
-  border-radius: 4px;
-  border: 1px solid rgba(54, 255, 107, 0.45);
-  padding: 0.1rem 0.2rem;
-  color: var(--text-primary);
-  font-size: 0.7rem;
-  font-family: 'Space Grotesk', system-ui, sans-serif;
-  outline: none;
-}
-
-.inline-number-input:focus {
-  border-color: var(--accent-primary);
-  box-shadow: 0 0 6px rgba(54, 255, 107, 0.7);
-}
-
-.habit-edit,
-.goal-edit {
+.habit-edit {
   display: flex;
   align-items: center;
   gap: 0.15rem;
 }
 
-.habits-add-form,
-.goals-add-form {
+.habits-add-form {
   margin-top: 0.6rem;
   display: flex;
   gap: 0.45rem;
@@ -365,38 +437,8 @@ body {
   z-index: 1;
 }
 
-/* MISSION CARD */
-.mission-list {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 0.45rem;
-  position: relative;
-  z-index: 1;
-}
+/* ========== GOALS CARD ========== */
 
-.mission-row {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  font-size: 0.8rem;
-}
-
-.mission-checkbox {
-  font-family: 'VT323', monospace;
-  color: var(--accent-primary);
-}
-
-.mission-title {
-  flex: 1;
-}
-
-.mission-done .mission-title {
-  text-decoration: line-through;
-  color: var(--text-muted);
-}
-
-/* GOALS CARD */
 .goals-section {
   margin-top: 0.75rem;
 }
@@ -410,10 +452,20 @@ body {
 
 .goal-row {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 3fr auto;
+  grid-template-columns: minmax(0, 1.2fr) 3fr auto;
   align-items: center;
   gap: 0.4rem;
   font-size: 0.78rem;
+  padding: 0.18rem 0.25rem;
+  border-radius: 6px;
+  transition:
+    background-color 0.12s ease-out,
+    transform 0.08s ease-out;
+}
+
+.goal-row:hover {
+  background-color: rgba(6, 28, 15, 0.9);
+  transform: translateY(-1px);
 }
 
 .goal-name {
@@ -438,7 +490,89 @@ body {
   color: var(--text-muted);
 }
 
-/* NOTES CARD */
+.goal-edit {
+  display: flex;
+  align-items: center;
+  gap: 0.15rem;
+}
+
+.goals-add-form {
+  margin-top: 0.6rem;
+  display: flex;
+  gap: 0.45rem;
+  position: relative;
+  z-index: 1;
+}
+
+/* Small inline number input (habits + goals) */
+.inline-number-input {
+  width: 44px;
+  background-color: rgba(3, 12, 7, 0.9);
+  border-radius: 4px;
+  border: 1px solid rgba(54, 255, 107, 0.45);
+  padding: 0.1rem 0.2rem;
+  color: var(--text-primary);
+  font-size: 0.7rem;
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  outline: none;
+}
+
+.inline-number-input:focus {
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 6px rgba(54, 255, 107, 0.7);
+}
+
+/* ========== MISSION CARD ========== */
+
+.mission-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  position: relative;
+  z-index: 1;
+}
+
+.mission-row {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.8rem;
+  padding: 0.25rem 0.35rem;
+  border-radius: 6px;
+  cursor: pointer;
+  user-select: none;
+  transition:
+    background-color 0.12s ease-out,
+    transform 0.08s ease-out;
+}
+
+.mission-row:hover {
+  background-color: rgba(8, 40, 18, 0.85);
+  transform: translateY(-1px);
+}
+
+.mission-checkbox {
+  font-family: 'VT323', monospace;
+  color: var(--accent-primary);
+}
+
+.mission-title {
+  flex: 1;
+}
+
+.mission-done .mission-title {
+  text-decoration: line-through;
+  color: var(--text-muted);
+}
+
+.mission-done {
+  background-color: rgba(4, 28, 12, 0.9);
+  opacity: 0.85;
+}
+
+/* ========== NOTES CARD ========== */
+
 .notes-body {
   position: relative;
   z-index: 1;
@@ -459,13 +593,17 @@ body {
   outline: none;
 }
 
+.notes-textarea::placeholder {
+  color: var(--text-muted);
+}
+
 .notes-textarea:focus {
   border-color: var(--accent-primary);
   box-shadow: 0 0 10px rgba(54, 255, 107, 0.7);
 }
 
+/* ========== LOG CARD ========== */
 
-/* LOG CARD */
 .log-form {
   display: flex;
   gap: 0.5rem;
@@ -518,8 +656,33 @@ body {
   transform: translateY(-1px);
 }
 
+.log-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  position: relative;
+  z-index: 1;
+}
 
-/* GLOBE MODULE – CSS fake 3D earth */
+.log-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  font-size: 0.78rem;
+}
+
+.log-date {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+.log-entry {
+  color: var(--text-primary);
+}
+
+/* ========== GLOBE MODULE – REAL 3D EARTH (Three.js) ========== */
+
 .globe-wrapper {
   display: flex;
   justify-content: center;
@@ -540,73 +703,57 @@ body {
   box-shadow: 0 0 22px rgba(54, 255, 107, 0.35);
 }
 
-/* circular mask that holds the earth texture */
-.globe-2d {
+/* shell where the Three.js canvas lives */
+.globe-3d-shell {
   position: relative;
   width: 140px;
   height: 140px;
   border-radius: 50%;
   overflow: hidden;
-  background: radial-gradient(circle at 30% 20%, #ffffff22 0, #06140a 40%, #02060b 90%);
+  background: radial-gradient(
+    circle at 30% 20%,
+    #ffffff22 0,
+    #06140a 40%,
+    #02060b 90%
+  );
+  box-shadow: 0 0 24px rgba(54, 255, 107, 0.4);
 }
 
-/* the flat world map that slides horizontally to simulate rotation */
-.globe-2d-image {
+/* canvas injected by Three.js */
+.globe-3d-shell canvas {
   position: absolute;
   inset: 0;
-  background-image: url('/textures/earth-map.jpg'); /* flat map here */
-  background-size: 220% 100%;
-  background-repeat: repeat-x;
-  background-position: 0% 50%;
-  /* tint towards green to fit the HUD theme */
-  filter: hue-rotate(90deg) saturate(1.3);
-  animation: globe-scroll 32s linear infinite;
+  width: 100%;
+  height: 100%;
 }
 
-/* glow + grid overlay to make it look more sci-fi */
-.globe-2d-overlay {
+/* HUD-style outline & grid overlay on top of the globe */
+.globe-3d-overlay {
   position: absolute;
   inset: 0;
   border-radius: 50%;
-  box-shadow: 0 0 22px rgba(54, 255, 107, 0.75);
   border: 1px solid rgba(54, 255, 107, 0.7);
+  box-shadow: 0 0 22px rgba(54, 255, 107, 0.8);
+  pointer-events: none;
 }
 
-.globe-2d-overlay::before,
-.globe-2d-overlay::after {
+.globe-3d-overlay::before,
+.globe-3d-overlay::after {
   content: '';
   position: absolute;
   inset: 18%;
   border-radius: 50%;
-  border: 1px solid rgba(54, 255, 107, 0.35);
+  border: 1px solid rgba(54, 255, 107, 0.3);
 }
 
-/* extra "equator" line */
-.globe-2d-overlay::after {
+/* equator line */
+.globe-3d-overlay::after {
   inset: 50% 10%;
   border-radius: 999px;
   border: none;
   border-top: 1px solid rgba(54, 255, 107, 0.5);
 }
 
-/* horizontal scroll to fake rotation */
-@keyframes globe-scroll {
-  from {
-    background-position: 0% 50%;
-  }
-  to {
-    background-position: -100% 50%;
-  }
-}
-
-/* footer text under globe */
-.card-footer-text {
-  font-size: 0.75rem;
-  color: var(--text-muted);
-  margin-top: 0.75rem;
-}
-
-/* locate button + status text */
 .globe-actions {
   margin-top: 0.7rem;
   display: flex;
@@ -653,19 +800,48 @@ body {
   text-align: center;
 }
 
-/* mobile adjustments */
-@media (max-width: 600px) {
-  .app-root {
-    padding: 1rem;
-  }
+.globe-actions {
+  margin-top: 0.7rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  position: relative;
+  z-index: 1;
+}
 
-  .app-header {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.5rem;
-  }
+.globe-button {
+  font-family: 'VT323', monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  border-radius: 999px;
+  padding: 0.3rem 0.9rem;
+  border: 1px solid var(--accent-primary);
+  background: transparent;
+  color: var(--accent-primary);
+  font-size: 0.78rem;
+  cursor: pointer;
+  transition:
+    background 0.15s ease,
+    box-shadow 0.15s ease,
+    transform 0.1s ease,
+    opacity 0.15s ease;
+}
 
-  .app-header-right {
-    align-items: flex-start;
-  }
+.globe-button:hover:not(:disabled) {
+  background: rgba(54, 255, 107, 0.12);
+  box-shadow: 0 0 12px rgba(54, 255, 107, 0.8);
+  transform: translateY(-1px);
+}
+
+.globe-button:disabled {
+  opacity: 0.55;
+  cursor: default;
+  box-shadow: none;
+}
+
+.globe-status-text {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  text-align: center;
 }

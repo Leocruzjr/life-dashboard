@@ -20,13 +20,11 @@ const defaultState = {
   ],
 
   // ==== HABITS =============================================================
-  // I treat good habits as 0–100% consistency.
   goodHabits: [
     { id: 1, name: 'Read 20 minutes', progress: 60 },
     { id: 2, name: 'Workout', progress: 40 },
   ],
 
-  // For bad habits I track "clean streak" in days.
   badHabits: [
     { id: 1, name: 'Late-night scrolling', cleanStreak: 3 },
     { id: 2, name: 'Sugary drinks', cleanStreak: 1 },
@@ -70,29 +68,38 @@ function getNextId(items) {
   return max + 1
 }
 
-export function useDashboardData() {
-  const [state, setState] = useState(defaultState)
-
-  // on first mount, I try to hydrate from localStorage
-  useEffect(() => {
-    try {
-      const raw = window.localStorage.getItem(STORAGE_KEY)
-      if (!raw) return
-      const parsed = JSON.parse(raw)
-
-      // I merge with default state so new fields don't break older saves
-      setState((prev) => ({
-        ...prev,
-        ...parsed,
-      }))
-    } catch (err) {
-      console.error('Failed to read dashboard state from localStorage:', err)
+// I keep this outside the hook so the hook body stays super simple.
+// This runs once when React evaluates the lazy initializer.
+function loadInitialState() {
+  try {
+    if (typeof window === 'undefined') {
+      return defaultState
     }
-  }, [])
+
+    const raw = window.localStorage.getItem(STORAGE_KEY)
+    if (!raw) return defaultState
+
+    const parsed = JSON.parse(raw)
+
+    // merge with defaults so new fields don't break older saves
+    return {
+      ...defaultState,
+      ...parsed,
+    }
+  } catch (err) {
+    console.error('Failed to read dashboard state from localStorage:', err)
+    return defaultState
+  }
+}
+
+export function useDashboardData() {
+  // single useState hook with lazy initializer
+  const [state, setState] = useState(loadInitialState)
 
   // whenever state changes, I push it back to localStorage
   useEffect(() => {
     try {
+      if (typeof window === 'undefined') return
       const raw = JSON.stringify(state)
       window.localStorage.setItem(STORAGE_KEY, raw)
     } catch (err) {
@@ -137,7 +144,6 @@ export function useDashboardData() {
           date: dateStr,
           entry: trimmed,
         },
-        // newest entries at the top
         ...prev.logEntries,
       ],
     }))
