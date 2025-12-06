@@ -450,8 +450,8 @@ body {
 }
 
 .globe-outer-ring {
-  width: 130px;
-  height: 130px;
+  width: 150px;
+  height: 150px;
   border-radius: 999px;
   border: 1px dashed rgba(54, 255, 107, 0.7);
   display: flex;
@@ -460,42 +460,98 @@ body {
   animation: spin 18s linear infinite;
 }
 
-.globe-inner {
-  width: 80px;
-  height: 80px;
-  border-radius: 999px;
-  border: 2px solid var(--accent-primary);
-  box-shadow: 0 0 18px rgba(54, 255, 107, 0.7);
-  background-image: radial-gradient(circle, #06140a 0, #02060b 70%);
-  position: relative;
+/* the SVG earth */
+.globe-svg {
+  width: 120px;
+  height: 120px;
+  filter: drop-shadow(0 0 18px rgba(54, 255, 107, 0.8));
 }
 
-.globe-inner::before,
-.globe-inner::after {
-  content: '';
-  position: absolute;
-  inset: 50% 0;
-  transform: translateY(-50%);
-  border-top: 1px solid rgba(54, 255, 107, 0.6);
+/* rotating group inside the earth (grid + continents) */
+.globe-rotate {
+  animation: spin 26s linear infinite;
+  transform-origin: 100px 100px;
 }
 
-.globe-inner::after {
-  inset: 0 50%;
-  transform: translateX(-50%);
-  border-top: none;
-  border-left: 1px solid rgba(54, 255, 107, 0.6);
+/* ping marker for user location */
+.globe-ping {
+  fill: var(--accent-primary);
+  stroke: #02060b;
+  stroke-width: 1;
+  animation: ping 1.4s ease-out infinite;
+  transform-origin: center;
 }
 
+/* footer text already existed, just keeping it */
 .card-footer-text {
   font-size: 0.75rem;
   color: var(--text-muted);
   margin-top: 0.75rem;
 }
 
-/* spinning animation for globe ring */
+/* locate button + status text */
+.globe-actions {
+  margin-top: 0.7rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  position: relative;
+  z-index: 1;
+}
+
+.globe-button {
+  font-family: 'VT323', monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  border-radius: 999px;
+  padding: 0.3rem 0.9rem;
+  border: 1px solid var(--accent-primary);
+  background: transparent;
+  color: var(--accent-primary);
+  font-size: 0.78rem;
+  cursor: pointer;
+  transition:
+    background 0.15s ease,
+    box-shadow 0.15s ease,
+    transform 0.1s ease,
+    opacity 0.15s ease;
+}
+
+.globe-button:hover:not(:disabled) {
+  background: rgba(54, 255, 107, 0.12);
+  box-shadow: 0 0 12px rgba(54, 255, 107, 0.8);
+  transform: translateY(-1px);
+}
+
+.globe-button:disabled {
+  opacity: 0.55;
+  cursor: default;
+  box-shadow: none;
+}
+
+.globe-status-text {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+/* spinning animation (used by ring + inner grid) */
 @keyframes spin {
   to {
     transform: rotate(360deg);
+  }
+}
+
+/* ping animation for the location dot */
+@keyframes ping {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.7);
+    opacity: 0;
   }
 }
 
