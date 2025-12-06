@@ -35,6 +35,7 @@ function App() {
     updateLongTermGoalProgress,
     addShortTermGoal,
     addLongTermGoal,
+    updateUserAvatar,
   } = useDashboardData()
 
   return (
@@ -46,7 +47,7 @@ function App() {
       <main className="dashboard-grid">
         {/* LEFT COLUMN: subject profile + life progress */}
         <section className="dashboard-column">
-          <ProfileCard user={user} />
+          <ProfileCard user={user} onUpdateUserAvatar={updateUserAvatar} />
         </section>
 
         {/* CENTER COLUMN: globe + mission + log */}

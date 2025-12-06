@@ -10,6 +10,8 @@ const defaultState = {
     name: 'LEO',
     age: 24,
     lifespan: 85,
+    // I’ll store the processed selfie as a base64 data URL here.
+    avatarDataUrl: null,
   },
 
   // ==== TODAY'S MISSIONS ===================================================
@@ -68,7 +70,7 @@ function getNextId(items) {
   return max + 1
 }
 
-// I keep this outside the hook so the hook body stays super simple.
+// I keep this outside the hook so the hook body stays simple.
 // This runs once when React evaluates the lazy initializer.
 function loadInitialState() {
   try {
@@ -85,6 +87,10 @@ function loadInitialState() {
     return {
       ...defaultState,
       ...parsed,
+      user: {
+        ...defaultState.user,
+        ...(parsed.user || {}),
+      },
     }
   } catch (err) {
     console.error('Failed to read dashboard state from localStorage:', err)
@@ -249,6 +255,19 @@ export function useDashboardData() {
     }))
   }
 
+  // ==== USER / AVATAR ACTIONS =============================================
+
+  // I store a processed, pixelated, green-tinted selfie as a data URL.
+  const updateUserAvatar = (dataUrl) => {
+    setState((prev) => ({
+      ...prev,
+      user: {
+        ...prev.user,
+        avatarDataUrl: dataUrl,
+      },
+    }))
+  }
+
   return {
     user: state.user,
     missions: state.missions,
@@ -271,5 +290,6 @@ export function useDashboardData() {
     updateLongTermGoalProgress,
     addShortTermGoal,
     addLongTermGoal,
+    updateUserAvatar,
   }
 }
