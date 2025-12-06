@@ -1,34 +1,53 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import React from 'react'
+
+// layout + section components
+import Header from './components/layout/Header.jsx'
+import GlobeModule from './components/modules/GlobeModule.jsx'
+import ProfileCard from './components/cards/ProfileCard.jsx'
+import HabitsCard from './components/cards/HabitsCard.jsx'
+import MissionCard from './components/cards/MissionCard.jsx'
+import GoalsCard from './components/cards/GoalsCard.jsx'
+import NotesCard from './components/cards/NotesCard.jsx'
+import LogCard from './components/cards/LogCard.jsx'
+
+// for now I'm hardcoding a mock user object.
+// later this will come from real user data / database.
+const MOCK_USER = {
+  name: 'LEO',
+  age: 24,
+  lifespan: 85,
+}
 
 function App() {
-  const [count, setCount] = useState(0)
-
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
+    <div className="app-root">
+      {/* Main header bar at the top of the dashboard */}
+      <Header userName={MOCK_USER.name} />
+
+      {/* Main content grid – 3 columns on desktop, stacked on mobile */}
+      <main className="dashboard-grid">
+        {/* LEFT COLUMN: subject profile + life progress */}
+        <section className="dashboard-column">
+          <ProfileCard user={MOCK_USER} />
+        </section>
+
+        {/* CENTER COLUMN: globe + mission + log */}
+        <section className="dashboard-column">
+          <GlobeModule />
+
+          <MissionCard />
+
+          <LogCard />
+        </section>
+
+        {/* RIGHT COLUMN: habits, goals, notes */}
+        <section className="dashboard-column">
+          <HabitsCard />
+          <GoalsCard />
+          <NotesCard />
+        </section>
+      </main>
+    </div>
   )
 }
 
