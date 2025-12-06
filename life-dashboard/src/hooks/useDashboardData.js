@@ -1,3 +1,4 @@
+// src/hooks/useDashboardData.js
 import { useEffect, useState } from 'react'
 
 // I keep all client-side dashboard data in one place for now.
@@ -10,14 +11,44 @@ const defaultState = {
     age: 24,
     lifespan: 85,
   },
-  // these are example "today" missions – user will be able to toggle them
+
+  // ==== TODAY'S MISSIONS ===================================================
   missions: [
     { id: 1, title: 'Finish one focused study block', done: false },
     { id: 2, title: 'Ship one improvement to Life Dashboard', done: false },
     { id: 3, title: 'Move body for 30 minutes', done: true },
   ],
+
+  // ==== HABITS =============================================================
+  // I treat good habits as 0–100% consistency.
+  goodHabits: [
+    { id: 1, name: 'Read 20 minutes', progress: 60 },
+    { id: 2, name: 'Workout', progress: 40 },
+  ],
+
+  // For bad habits I track "clean streak" in days.
+  badHabits: [
+    { id: 1, name: 'Late-night scrolling', cleanStreak: 3 },
+    { id: 2, name: 'Sugary drinks', cleanStreak: 1 },
+  ],
+
+  // ==== GOALS ==============================================================
+  shortTermGoals: [
+    { id: 1, name: 'Study 10 hours this week', progress: 40 },
+    { id: 2, name: 'Sleep avg 7h', progress: 55 },
+  ],
+
+  longTermGoals: [
+    { id: 1, name: 'Score 320+ on OAT', progress: 25 },
+    { id: 2, name: 'Build Life Dashboard to v1', progress: 10 },
+  ],
+
+  // ==== NOTES ==============================================================
+
   notes:
     '// jot down quick thoughts, ideas, reminders here...\n// this text is saved in localStorage.',
+
+  // ==== MISSION LOG ========================================================
   logEntries: [
     {
       id: 1,
@@ -69,7 +100,7 @@ export function useDashboardData() {
     }
   }, [state])
 
-  // === actions ============================================================
+  // ==== MISSIONS ACTIONS ===================================================
 
   const toggleMission = (id) => {
     setState((prev) => ({
@@ -80,12 +111,16 @@ export function useDashboardData() {
     }))
   }
 
+  // ==== NOTES ACTIONS ======================================================
+
   const setNotes = (text) => {
     setState((prev) => ({
       ...prev,
       notes: text,
     }))
   }
+
+  // ==== LOG ACTIONS ========================================================
 
   const addLogEntry = (entryText) => {
     const trimmed = entryText.trim()
@@ -108,14 +143,127 @@ export function useDashboardData() {
     }))
   }
 
+  // ==== HABITS ACTIONS =====================================================
+
+  const updateGoodHabitProgress = (id, newProgress) => {
+    setState((prev) => ({
+      ...prev,
+      goodHabits: prev.goodHabits.map((h) =>
+        h.id === id ? { ...h, progress: newProgress } : h
+      ),
+    }))
+  }
+
+  const updateBadHabitStreak = (id, newStreak) => {
+    setState((prev) => ({
+      ...prev,
+      badHabits: prev.badHabits.map((h) =>
+        h.id === id ? { ...h, cleanStreak: newStreak } : h
+      ),
+    }))
+  }
+
+  const addGoodHabit = (name) => {
+    const trimmed = name.trim()
+    if (!trimmed) return
+
+    setState((prev) => ({
+      ...prev,
+      goodHabits: [
+        ...prev.goodHabits,
+        {
+          id: getNextId(prev.goodHabits),
+          name: trimmed,
+          progress: 0,
+        },
+      ],
+    }))
+  }
+
+  const addBadHabit = (name) => {
+    const trimmed = name.trim()
+    if (!trimmed) return
+
+    setState((prev) => ({
+      ...prev,
+      badHabits: [
+        ...prev.badHabits,
+        {
+          id: getNextId(prev.badHabits),
+          name: trimmed,
+          cleanStreak: 0,
+        },
+      ],
+    }))
+  }
+
+  // ==== GOALS ACTIONS ======================================================
+
+  const updateShortTermGoalProgress = (id, newProgress) => {
+    setState((prev) => ({
+      ...prev,
+      shortTermGoals: prev.shortTermGoals.map((g) =>
+        g.id === id ? { ...g, progress: newProgress } : g
+      ),
+    }))
+  }
+
+  const updateLongTermGoalProgress = (id, newProgress) => {
+    setState((prev) => ({
+      ...prev,
+      longTermGoals: prev.longTermGoals.map((g) =>
+        g.id === id ? { ...g, progress: newProgress } : g
+      ),
+    }))
+  }
+
+  const addShortTermGoal = (name) => {
+    const trimmed = name.trim()
+    if (!trimmed) return
+
+    setState((prev) => ({
+      ...prev,
+      shortTermGoals: [
+        ...prev.shortTermGoals,
+        { id: getNextId(prev.shortTermGoals), name: trimmed, progress: 0 },
+      ],
+    }))
+  }
+
+  const addLongTermGoal = (name) => {
+    const trimmed = name.trim()
+    if (!trimmed) return
+
+    setState((prev) => ({
+      ...prev,
+      longTermGoals: [
+        ...prev.longTermGoals,
+        { id: getNextId(prev.longTermGoals), name: trimmed, progress: 0 },
+      ],
+    }))
+  }
+
   return {
     user: state.user,
     missions: state.missions,
     notes: state.notes,
     logEntries: state.logEntries,
+    goodHabits: state.goodHabits,
+    badHabits: state.badHabits,
+    shortTermGoals: state.shortTermGoals,
+    longTermGoals: state.longTermGoals,
+
     // actions
     toggleMission,
     setNotes,
     addLogEntry,
+    updateGoodHabitProgress,
+    updateBadHabitStreak,
+    addGoodHabit,
+    addBadHabit,
+    updateShortTermGoalProgress,
+    updateLongTermGoalProgress,
+    addShortTermGoal,
+    addLongTermGoal,
   }
 }

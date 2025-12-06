@@ -14,10 +14,28 @@ import LogCard from './components/cards/LogCard.jsx'
 import { useDashboardData } from './hooks/useDashboardData.js'
 
 function App() {
-  // I’m centralizing the main dashboard data in this hook.
-  // For now it reads/writes to localStorage, later I can point it to a backend.
-  const { user, missions, notes, logEntries, toggleMission, setNotes, addLogEntry } =
-    useDashboardData()
+  // central dashboard data (for now backed by localStorage)
+  const {
+    user,
+    missions,
+    notes,
+    logEntries,
+    goodHabits,
+    badHabits,
+    shortTermGoals,
+    longTermGoals,
+    toggleMission,
+    setNotes,
+    addLogEntry,
+    updateGoodHabitProgress,
+    updateBadHabitStreak,
+    addGoodHabit,
+    addBadHabit,
+    updateShortTermGoalProgress,
+    updateLongTermGoalProgress,
+    addShortTermGoal,
+    addLongTermGoal,
+  } = useDashboardData()
 
   return (
     <div className="app-root">
@@ -42,8 +60,24 @@ function App() {
 
         {/* RIGHT COLUMN: habits, goals, notes */}
         <section className="dashboard-column">
-          <HabitsCard />
-          <GoalsCard />
+          <HabitsCard
+            goodHabits={goodHabits}
+            badHabits={badHabits}
+            onUpdateGoodHabitProgress={updateGoodHabitProgress}
+            onUpdateBadHabitStreak={updateBadHabitStreak}
+            onAddGoodHabit={addGoodHabit}
+            onAddBadHabit={addBadHabit}
+          />
+
+          <GoalsCard
+            shortTermGoals={shortTermGoals}
+            longTermGoals={longTermGoals}
+            onUpdateShortTermGoalProgress={updateShortTermGoalProgress}
+            onUpdateLongTermGoalProgress={updateLongTermGoalProgress}
+            onAddShortTermGoal={addShortTermGoal}
+            onAddLongTermGoal={addLongTermGoal}
+          />
+
           <NotesCard notes={notes} onChangeNotes={setNotes} />
         </section>
       </main>

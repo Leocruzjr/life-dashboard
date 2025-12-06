@@ -1,19 +1,33 @@
-import React from 'react'
+// src/components/cards/GoalsCard.jsx
+import React, { useState } from 'react'
 
-const MOCK_SHORT_TERM = [
-  { id: 1, name: 'Study 10 hours this week', progress: 40 },
-  { id: 2, name: 'Sleep avg 7h', progress: 55 },
-]
+function GoalsSection({
+  title,
+  items,
+  onUpdateProgress,
+  onAddGoal,
+  placeholder,
+}) {
+  const [draft, setDraft] = useState('')
 
-const MOCK_LONG_TERM = [
-  { id: 1, name: 'Score 320+ on OAT', progress: 25 },
-  { id: 2, name: 'Build personal Life OS', progress: 10 },
-]
+  const handleProgressChange = (id, value) => {
+    const num = Number(value)
+    if (Number.isNaN(num)) return
+    const clamped = Math.max(0, Math.min(100, num))
+    onUpdateProgress?.(id, clamped)
+  }
 
-function GoalsSection({ title, items }) {
+  const handleAddGoal = (event) => {
+    event.preventDefault()
+    if (!draft.trim()) return
+    onAddGoal?.(draft)
+    setDraft('')
+  }
+
   return (
     <div className="goals-section">
       <h3 className="section-title">{title}</h3>
+
       <ul className="goals-list">
         {items.map((goal) => (
           <li key={goal.id} className="goal-row">
@@ -24,15 +38,55 @@ function GoalsSection({ title, items }) {
                 style={{ width: `${goal.progress}%` }}
               />
             </div>
-            <span className="goal-percent">{goal.progress}%</span>
+            <div className="goal-edit">
+              <input
+                className="inline-number-input"
+                type="number"
+                min="0"
+                max="100"
+                value={goal.progress}
+                onChange={(e) =>
+                  handleProgressChange(goal.id, e.target.value)
+                }
+              />
+              <span className="goal-percent">%</span>
+            </div>
           </li>
         ))}
+
+        {items.length === 0 && (
+          <li className="goal-row">
+            <span className="goal-name">
+              No goals here yet. Add one below.
+            </span>
+          </li>
+        )}
       </ul>
+
+      <form className="goals-add-form" onSubmit={handleAddGoal}>
+        <input
+          className="log-input"
+          type="text"
+          placeholder={placeholder}
+          value={draft}
+          onChange={(e) => setDraft(e.target.value)}
+        />
+        <button className="log-button" type="submit">
+          ADD
+        </button>
+      </form>
     </div>
   )
 }
 
-function GoalsCard() {
+function GoalsCard({
+  shortTermGoals,
+  longTermGoals,
+  onUpdateShortTermGoalProgress,
+  onUpdateLongTermGoalProgress,
+  onAddShortTermGoal,
+  onAddLongTermGoal,
+}) {
   return (
     <section className="card goals-card">
       <div className="card-header">
@@ -40,8 +94,21 @@ function GoalsCard() {
         <span className="card-meta">VECTOR ALIGNMENT</span>
       </div>
 
-      <GoalsSection title="SHORT-TERM" items={MOCK_SHORT_TERM} />
-      <GoalsSection title="LONG-TERM" items={MOCK_LONG_TERM} />
+      <GoalsSection
+        title="SHORT-TERM"
+        items={shortTermGoals}
+        onUpdateProgress={onUpdateShortTermGoalProgress}
+        onAddGoal={onAddShortTermGoal}
+        placeholder="Add a short-term goal..."
+      />
+
+      <GoalsSection
+        title="LONG-TERM"
+        items={longTermGoals}
+        onUpdateProgress={onUpdateLongTermGoalProgress}
+        onAddGoal={onAddLongTermGoal}
+        placeholder="Add a long-term goal..."
+      />
     </section>
   )
 }
