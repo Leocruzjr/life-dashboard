@@ -185,7 +185,7 @@ function ProfileCard({ user, onUpdateUserAvatar }) {
           onChange={handleFileChange}
         />
         <p className="avatar-helper-text">
-          Image is processed locally into a matrix-style green head and stored
+          Image is processed locally and stored
           only in this browser.
         </p>
       </div>

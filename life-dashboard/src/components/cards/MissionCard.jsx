@@ -12,7 +12,7 @@ function MissionCard({ missions, onToggleMission }) {
   return (
     <section className="card mission-card">
       <div className="card-header">
-        <span className="card-label">CURRENT MISSION</span>
+        <span className="card-label">CURRENT MISSION(S)</span>
         <span className="card-meta">TODAY&apos;S PRIMARY OBJECTIVES</span>
       </div>
 
